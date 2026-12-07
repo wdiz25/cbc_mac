@@ -1,5 +1,4 @@
-# Assignment 4: Forging Basic CBC-MAC
-### Author: William Disman
+# CBC-MAC Forgery in Python Analysis
 
 ## 1. Basic CBC-MAC
 
@@ -87,7 +86,7 @@ The attack in part 2a relies on chaining together two messages, $m$ and $m'$ to 
 
 Output of Demo:
 ```
---- 3b: Forgery Demo ---
+--- Forgery Demo ---
 Query: 66726f6d3d616c69636526746f3d6d61
 Tag:   cf75d3cbf14b00559c134374ced338ee
 Query: a319bcb9886d6138f3662d00f3e208de30303030266e6f74653d72656e742121
@@ -96,10 +95,10 @@ Forged Tag:     07deb1f8a61458a9c2ca719c600b43f2
 Target Queried: False
 Verify:         True
 
---- 3b: 100 Trials ---
+--- 100 Trials ---
 Successful Forgeries: 100/100
 
---- 3c: Fixed-Length (3 blocks) ---
+--- Fixed-Length (3 blocks) ---
 Attack failed at query 1: 66726f6d3d616c69636526746f3d6d61 (1 block)
 Oracle error: oracle accepts only 3-block messages
 ```

@@ -1,11 +1,7 @@
-# Assignment 4: Forging Basic CBC-MAC
-### Author: William Disman
+# CBC-MAC Forgery in Python
+![Course: Intro to Cryptography](https://img.shields.io/badge/Course-Intro%20to%20Cryptography-gold?style=flat-square) ![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fwdiz25%2Fcbc_mac%2Fmain%2Fpyproject.toml&style=flat-square)
 
-**Programming Language:** Python 3.14.7, managed with uv
-
-**AES Library:** pycryptodome 4.2.0
-
-**Test Dependencies:** pytest 9.1.1
+CBC-MAC is a cryptographic technique to produce an authentication tag verifying message integrity and authenticity. Its main weakness is that it is only secure for fixed-length messages. This project creates a basic implementation in Python using AES and demonstrates how a tag can be forged for variable-length messages. CBC-MAC should not be used outside of educational purposes. CMAC and HMAC are secure alternatives. Check out the [analysis](ANALYSIS.md) for more details and to see the demo.
 
 ## How to Run
 
@@ -13,16 +9,18 @@
 uv installs the correct Python version and all dependencies automatically.
 ```
 uv sync
-uv run pytest        # run the tests
-uv run cbc-mac       # run the 3b/3c demo
+uv run main.py
+uv run pytest
 ```
 
 ### Option B: pip
-Requires Python 3.14+ (check with `python3 --version`).
+The following instructions were tested on Kent State library computers and may not work for all devices. Using uv is the recommended method for running this program.
+
 ```
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e . pytest
-pytest               # run the tests
-cbc-mac              # run the 3b/3c demo
+py install 3.14
+py -3.14 -m venv .venv
+.venv\Scripts\Activate.ps1
+py -m pip install pytest pycryptodome
+python main.py
+py -m pytest
 ```
